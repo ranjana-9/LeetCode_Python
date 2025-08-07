@@ -1,0 +1,29 @@
+'''
+Two approaches - 
+1. Brute force
+  a) Loop through array
+  b) for each number loop through array from next number
+  c) check if sum is equal to target and return indices
+2. HashMap approach
+  a) Initialise a dictionary to store the seen numbers
+  b) for each number, calculate the target - number
+  c) if the value is already in dict, return indices
+  d) else add number to dict
+
+'''
+
+class Solution(object):
+    def twoSum(self, nums, target):
+        """
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        """
+        #initialise empty dic
+        seen={}
+        n= len(nums)
+        for i in range(n):
+            diff=target-nums[i]
+            if diff in seen:
+                return [seen[diff],i]
+            seen[nums[i]]=i
